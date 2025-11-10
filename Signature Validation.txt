@@ -1,0 +1,20 @@
+** start of script.js **
+
+function verify(message, key, signature) {
+  function getValue(ch) {
+    if (ch >= 'a' && ch <= 'z') return ch.charCodeAt(0) - 96; // a = 1 → z = 26
+    if (ch >= 'A' && ch <= 'Z') return ch.charCodeAt(0) - 38; // A = 27 → Z = 52
+    return 0; // ignore non-letter characters
+  }
+
+  function sumString(str) {
+    return [...str].reduce((sum, ch) => sum + getValue(ch), 0);
+  }
+
+  const total = sumString(message) + sumString(key);
+  return total === signature;
+}
+
+
+** end of script.js **
+
